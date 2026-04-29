@@ -1,0 +1,33 @@
+import pandas as pd
+
+# Sample data (same as your SQL table)
+data = {
+    "course_id": [1, 2, 3, 4, 5],
+    "course_name": [
+        "Python for Beginners",
+        "Data Science Masterclass",
+        "Web Development Bootcamp",
+        "Machine Learning A-Z",
+        "UI/UX Design Basics"
+    ],
+    "category": ["Programming", "Data Science", "Web Dev", "Data Science", "Design"],
+    "instructor": ["John Smith", "Sarah Lee", "David Kim", "Andrew Ng", "Emma Brown"],
+    "rating": [4.5, 4.7, 4.3, 4.8, 4.4],
+    "enrollments": [1200, 950, 800, 1500, 600]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Display dataset
+print("Dataset:")
+print(df)
+
+# Basic analysis
+print("\nAverage Rating:", df["rating"].mean())
+print("Total Enrollments:", df["enrollments"].sum())
+
+# Top rated course
+top_course = df.loc[df["rating"].idxmax()]
+print("\nTop Rated Course:")
+print(top_course)

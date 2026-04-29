@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            color: white;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #0f2027;
+            z-index: -1;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0,229,255,0.2);
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+            display: block;
+        }
+
+        a {
+            color: #00e5ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+<div class="card">
+<h2>📊 Overall Analytics</h2>
+<p>Total Students: {{ total_students }}</p>
+<p>Total Courses: {{ total_courses }}</p>
+<p>Total Enrollments: {{ total_enrollments }}</p>
+</div>
+
+<div class="card">
+<h2>📈 Completion Chart</h2>
+<canvas id="myChart"></canvas>
+</div>
+
+{% if result['type'] == 'course' %}
+
+<div class="card">
+<h2>🎓 {{ result['course_name'] }}</h2>
+<p>Total Enrollments: {{ result['total_enrollments'] }}</p>
+
+<ul>
+{% for key, value in result['completion'].items() %}
+<li>{{ key }} : {{ value }}</li>
+{% endfor %}
+</ul>
+</div>
+
+{% elif result['type'] == 'student' %}
+
+<div class="card">
+<h2>👤 {{ result['student_name'] }}</h2>
+
+<ul>
+{% for c in result['courses'] %}
+<li>{{ c['course_name'] }} - {{ c['completion_status'] }}</li>
+{% endfor %}
+</ul>
+</div>
+
+{% else %}
+
+<div class="card">
+<p>No result found 😢</p>
+</div>
+
+{% endif %}
+
+<a href="/">⬅ Back</a>
+
+</div>
+
+<script>
+const ctx = document.getElementById('myChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ chart_labels | tojson }},
+        datasets: [{
+            label: 'Completion Status',
+            data: {{ chart_values | tojson }},
+            backgroundColor: ['#00e5ff', '#ff6b6b']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value": 80 },
+    "size": { "value": 3 },
+    "move": { "speed": 2 },
+    "line_linked": { "enable": true },
+    "color": { "value": "#00e5ff" }
+  }
+});
+</script>
+
+</body>
+</html>
